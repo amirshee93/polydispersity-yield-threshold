@@ -1,0 +1,16 @@
+figure	pixel_comparison_with_manuscript_PNG
+fig1	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+fig2	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+fig3	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+fig4	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+fig5	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+fig6	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs2	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs3	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs5	{"same_size": true, "differing_pixels": 2574, "max_channel_difference": 24}
+figs6	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs7	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs8	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs9	{"same_size": true, "differing_pixels": 0, "max_channel_difference": 0}
+figs1	manuscript PNG only; the generating script is not available (see README.md)
+figs4	manuscript PNG only; the generating script is not available (see README.md)

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Outputs of the figure scripts
+figures/*/regen/
+figures/*/output/
+
+# Raw simulation output (not part of this repository)
+*.h5
+restart*.gsd
+
+# Slurm logs
+*.out
+*.err
+slurm-*.out
+
+# OS / editors
+.DS_Store
+._*
+*.swp
+*~
