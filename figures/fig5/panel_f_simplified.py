@@ -26,8 +26,8 @@ a2.axhline(0,c="0.35",lw=0.7,ls=(0,(1.5,1.8)),zorder=1)
 a2.set_ylim(-0.075,0.07); a2.set_yticks([-0.05,0,0.05])
 a2.set_xticks([0,5,10,15])
 a2.set_xlabel(r"$\mathrm{Pe}$",labelpad=1); a2.set_ylabel(r"$\Delta\phi_G,\ \Delta\phi_J$",labelpad=1)
-a2.text(0.7,0.058,"thermal glass",ha="left",va="center",fontsize=7.5)
-a2.text(15.6,-0.064,"jammed network",ha="right",va="center",fontsize=7.5)
+a2.text(0.7,-0.064,"thermal glass",ha="left",va="center",fontsize=7.5)
+a2.text(15.6,0.058,"jammed network",ha="right",va="center",fontsize=7.5)
 a2.legend(handles=[Line2D([],[],ls="none",marker="o",ms=5,mfc="0.35",mec="0.35"),
                    Line2D([],[],ls="none",marker="o",ms=4.6,mfc="white",mec="0.35",mew=1.0)],
           labels=[r"$\Delta\phi_G$",r"$\Delta\phi_J$"],fontsize=7.5,frameon=False,loc="lower right",bbox_to_anchor=(1.0,0.12),handletextpad=0.3,labelspacing=0.3)
