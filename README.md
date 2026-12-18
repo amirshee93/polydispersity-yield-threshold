@@ -1,5 +1,7 @@
 # Polydispersity sets the yield threshold as activity carries it from glass to jamming
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25374130.svg)](https://doi.org/10.5281/zenodo.25374130)
+
 Simulation, analysis and figure code, with the processed data, for the manuscript
 
 > **Polydispersity sets the yield threshold as activity carries it from glass to jamming**
