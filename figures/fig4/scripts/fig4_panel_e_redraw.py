@@ -1,4 +1,5 @@
 import os as _os
+# Panel (e) (sigma_Y vs Lambda) is redrawn with the data points only, as in the submitted figure.
 _H=_os.path.dirname(_os.path.abspath(__file__))
 _WSD=_os.path.normpath(_os.path.join(_H,'..','..','..','data','shared','ws'))
 _O=_os.path.normpath(_os.path.join(_H,'..','regen')); _os.makedirs(_O,exist_ok=True)
@@ -18,7 +19,7 @@ Y=pd.read_csv(_WSD+'/fig4_alldata/v52/yield_v52.csv'); Y=Y[Y.glass&~Y.xgrid]
 C={(0,0.64):'#7fb3e0',(0,0.65):'#1f77b4',(10,0.70):'#f08a8a',(10,0.71):'#d62728'}; MK={0.64:'s',0.65:'o',0.70:'s',0.71:'o'}
 im=np.array(Image.open(SRC).convert('RGB')).astype(int)
 reg=im[Y0+7:Y1-7,X0+7:X1-7]; mx=reg.max(2); mn=reg.min(2)
-reg[(mx-mn)>12]=255; im[Y0+7:Y1-7,X0+7:X1-7]=reg
+reg[(mx-mn)>0]=255; im[Y0+7:Y1-7,X0+7:X1-7]=reg
 W,H=X1-X0+1,Y1-Y0+1; D=1000
 fig=plt.figure(figsize=(W/D,H/D),dpi=D); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(*XL); ax.set_ylim(*YL); ax.set_yscale('log'); ax.axis('off')
 LL=np.linspace(0.2,0.6,2001)
@@ -26,7 +27,7 @@ for (pe,ph),c in C.items():
     d=Y[(Y.Pe==pe)&np.isclose(Y.phi,ph)]
     ax.plot(d.Lam,d.sigmaY,MK[ph],ms=57*72/D,color=c,mec='none',zorder=3,clip_on=True)
     s=sY(ph,LL,pe); s[s<=0]=np.nan
-    ax.plot(LL,s,'-' if pe==10 else '--',color=c,lw=13*72/D,zorder=2,dashes=(3.2,1.6) if pe==0 else (None,None))
+    pass  # submitted version shows the data only
     print(pe,ph,len(d),'Lam range',round(d.Lam.min(),3),round(d.Lam.max(),3),'zero of curve at Lam', round(float(LL[np.where(np.isfinite(s))[0].max()]),3) if np.isfinite(s).any() else None)
 fig.savefig(_O+'/_f3e_layer.png',dpi=D,transparent=True)
 L=np.array(Image.open(_O+'/_f3e_layer.png').convert('RGBA')).astype(float); print(L.shape,(H,W))

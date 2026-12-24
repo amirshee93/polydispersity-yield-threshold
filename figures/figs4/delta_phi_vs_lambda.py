@@ -5,7 +5,7 @@ from style import *
 
 H = os.path.dirname(os.path.abspath(__file__))
 OUTD = os.path.join(H, "output"); os.makedirs(OUTD, exist_ok=True)
-R = pd.read_csv(H + "/../../data/figs9/permix_onset_shifts.csv")
+R = pd.read_csv(H + "/../../data/figs4/permix_onset_shifts.csv")
 LREF = 0.366
 
 fig, axs = plt.subplots(1, 3, figsize=(7.2, 3.05), gridspec_kw=dict(width_ratios=[1.15, 1.15, 1.0]))
@@ -104,6 +104,6 @@ for a, t in zip(axs, "abc"):
 cm_ticks(axs)
 fig.tight_layout(w_pad=1.2, rect=(0, 0, 1, 0.93))
 
-fig.savefig(OUTD + "/figs9.png", dpi=400)
-fig.savefig(OUTD + "/figs9.pdf")
+fig.savefig(OUTD + "/figs4.png", dpi=400)
+fig.savefig(OUTD + "/figs4.pdf")
 print(S.round(4).to_string())

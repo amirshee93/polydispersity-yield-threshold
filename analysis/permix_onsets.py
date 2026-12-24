@@ -1,5 +1,5 @@
 """Per-mixture glass and jamming onset shifts for the 26 mixtures at Pe = 0, 1, 3, 5, 10, 15.
-Glass onset: per-mixture phi_Y from ../data/figs9/phiY_per_mixture_allPe.csv
+Glass onset: per-mixture phi_Y from ../data/figs4/phiY_per_mixture_allPe.csv
   (main-text Eq. (1) fitted to sigma_Y(phi) of that mixture with phi_Y free and the gap phi_J - phi_G fixed to the joint-fit value).
 Jamming onset (Pe <= 5): Eq. (1) fitted to the same states with Delta phi_J free and Delta phi_G fixed at the per-mixture glass onset.
 Pe >= 10: single merged onset, Delta phi_J = Delta phi_G.
@@ -10,7 +10,7 @@ D=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..',
 from scipy.optimize import least_squares
 Y=pd.read_csv(os.path.join(D,'shared/ws/fig4_alldata/v52/yield_v52.csv'))
 q=json.load(open(os.path.join(D,'shared/ws/fig4_alldata/v53/fit_v3_W_hybtie.json')))['q']
-G=pd.read_csv(os.path.join(D,'figs9/phiY_per_mixture_allPe.csv'))
+G=pd.read_csv(os.path.join(D,'figs4/phiY_per_mixture_allPe.csv'))
 P=dict(zip([0,1,3,5,10,15],range(6))); ath=lambda L:0.6359+0.070*L
 def model(pe,x,DG,DJ):
     i=P[pe]; a=q['a'][i]
@@ -35,5 +35,5 @@ for pe in [0,1,3,5,10,15]:
             DJ=fit(s); bs=[fit(s+rng.normal(0,1,len(s))*e) for _ in range(300)]
             rec.update(DJ=DJ,DJ_err=float(np.std(bs)))
         rows.append(rec)
-R=pd.DataFrame(rows); R.to_csv(os.path.join(D,'figs9/permix_onset_shifts.csv'),index=False)
+R=pd.DataFrame(rows); R.to_csv(os.path.join(D,'figs4/permix_onset_shifts.csv'),index=False)
 print(R.groupby('Pe')[['DG','DJ']].agg(['mean','min','max']).round(4).to_string()); print(R.groupby('Pe')[['DG_err','DJ_err']].median().round(4))
